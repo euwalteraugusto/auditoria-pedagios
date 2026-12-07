@@ -78,6 +78,18 @@ A separação por camadas facilita manutenção, testes, evolução das regras e
 
 ## 🔄 Fluxo de Execução
 
+```mermaid
+flowchart LR
+    A[("📂 Fatura<br/>Excel")] --> B["file_loader<br/>carrega a aba"]
+    B --> C["normalizer<br/>padroniza colunas e tipos"]
+    C --> D{"schema_validator<br/>colunas obrigatórias?"}
+    D -- não --> X(["⛔ Execução interrompida"])
+    D -- sim --> E["Pré-processamento<br/>ordena por PLACA + DATA"]
+    E --> F["duplicate_passages<br/>detecta passagens duplicadas"]
+    F --> G["recoverable_value<br/>calcula valor recuperável"]
+    G --> H[("📊 Relatório<br/>Excel")]
+```
+
 1. Carregamento do arquivo Excel
 2. Normalização e padronização dos dados
 3. Validação do schema
