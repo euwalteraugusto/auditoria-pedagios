@@ -1,3 +1,4 @@
+import argparse
 import pandas as pd
 import os
 """
@@ -43,12 +44,17 @@ def preprocess_for_audit(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def get_audit_config():
+    parser = argparse.ArgumentParser(description="Auditoria automatizada de faturas de pedágio.")
+    parser.add_argument("arquivo", help="Caminho do arquivo Excel da fatura (.xlsx)")
+    parser.add_argument("--aba", default="PASSAGENS PEDÁGIO", help="Nome da aba com as passagens")
+    args = parser.parse_args()
     return {
-        "file_path": r"V:\T_Embarcada\#PEDAGIO\QUIMICO\SEM PARAR_ FATURA QUIMICO 30.01.2026.xlsx",
-        "sheet_name": "PASSAGENS PEDÁGIO",
+        "file_path": args.arquivo,
+        "sheet_name": args.aba,
         "required_columns": REQUIRED_COLUMNS
     }
-    
+
+
 def prepare_dataframe(file_path: str, sheet_name: str, required_columns: list) -> pd.DataFrame:
     df = load_file(file_path, sheet_name=sheet_name)
     df = normalize_dataframe(df)

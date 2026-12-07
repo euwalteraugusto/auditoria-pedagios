@@ -105,8 +105,7 @@ flowchart LR
 Após a normalização, o `DataFrame` deve conter obrigatoriamente as seguintes colunas:
 
 * `PLACA`
-* `DATA`
-* `PASSAGEM`
+* `DATA PASSAGEM`
 * `PRAÇA`
 * `VALOR`
 
@@ -119,7 +118,7 @@ A ausência de qualquer uma dessas colunas **interrompe a execução**, garantin
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/auditoria-pedagios.git
+git clone https://github.com/euwalteraugusto/auditoria-pedagios.git
 cd auditoria-pedagios
 ```
 
@@ -137,19 +136,12 @@ venv\Scripts\activate      # Windows
 pip install pandas openpyxl
 ```
 
-### 4. Configure o arquivo de entrada
+### 4. Execute o projeto
 
-No arquivo `main.py`, ajuste:
-
-```python
-caminho_arquivo = r"C:\caminho\para\fatura.xlsx"
-aba = "PASSAGENS PEDÁGIO"
-```
-
-### 5. Execute o projeto
+Informe o caminho da fatura em Excel (e, se necessário, o nome da aba):
 
 ```bash
-python main.py
+python main.py caminho/para/fatura.xlsx --aba "PASSAGENS PEDÁGIO"
 ```
 
 ---
