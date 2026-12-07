@@ -1,4 +1,6 @@
-# 🚧 Auditoria Automatizada de Pedágios -> Projeto inicial
+# 📊 Auditoria Automatizada de Pedágios
+
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) [![CI](https://github.com/euwalteraugusto/auditoria-pedagios/actions/workflows/ci.yml/badge.svg)](https://github.com/euwalteraugusto/auditoria-pedagios/actions/workflows/ci.yml) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
 
 Solução desenvolvida em **Python** para automatizar a auditoria de faturas de pedágio, identificando passagens duplicadas, calculando valores recuperáveis e gerando relatórios estruturados em **Excel**.
 
